@@ -3,10 +3,12 @@ package com.udacity.jdnd.course3.critter.pet;
 import com.udacity.jdnd.course3.critter.user.Customer;
 import com.udacity.jdnd.course3.critter.user.CustomerRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional
 public class PetService {
 
     private final PetRepository petRepository;
@@ -38,6 +40,9 @@ public class PetService {
 
     public Pet getPet(Long petId) {
         return petRepository.findById(petId).orElse(null);
+    }
+    public List<Pet> getAllPets() {
+        return petRepository.findAll();
     }
 
     public List<Pet> getPetsByOwner(Long ownerId) {

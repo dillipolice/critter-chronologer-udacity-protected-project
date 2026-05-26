@@ -5,10 +5,12 @@ import com.udacity.jdnd.course3.critter.pet.PetRepository;
 import com.udacity.jdnd.course3.critter.user.Employee;
 import com.udacity.jdnd.course3.critter.user.EmployeeRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Transactional
 public class ScheduleService {
 
     private final ScheduleRepository scheduleRepository;
@@ -42,6 +44,7 @@ public class ScheduleService {
     public List<Schedule> getAllSchedules() {
         return scheduleRepository.findAll();
     }
+
     public List<Schedule> getScheduleForEmployee(Long employeeId) {
 
         return scheduleRepository.findAll()
@@ -53,6 +56,7 @@ public class ScheduleService {
                                         employee.getId().equals(employeeId)))
                 .toList();
     }
+
     public List<Schedule> getScheduleForPet(Long petId) {
 
         return scheduleRepository.findAll()
@@ -64,6 +68,7 @@ public class ScheduleService {
                                         pet.getId().equals(petId)))
                 .toList();
     }
+
     public List<Schedule> getScheduleForCustomer(Long customerId) {
 
         return scheduleRepository.findAll()

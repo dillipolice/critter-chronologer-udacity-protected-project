@@ -101,8 +101,8 @@ public class UserController {
         return dto;
     }
 
-    @GetMapping("/employee/availability")
-    public List<EmployeeDTO> findEmployeesForService(EmployeeRequestDTO employeeDTO) {
+    @PostMapping("/employee/availability")
+    public List<EmployeeDTO> findEmployeesForService(@RequestBody EmployeeRequestDTO employeeDTO) {
 
         List<Employee> employees =
                 userService.findEmployeesForService(employeeDTO);

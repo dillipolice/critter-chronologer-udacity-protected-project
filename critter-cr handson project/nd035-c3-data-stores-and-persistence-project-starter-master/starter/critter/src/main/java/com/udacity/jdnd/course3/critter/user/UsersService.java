@@ -1,15 +1,16 @@
 package com.udacity.jdnd.course3.critter.user;
-import com.udacity.jdnd.course3.critter.user.EmployeeRequestDTO;
-import com.udacity.jdnd.course3.critter.user.EmployeeSkill;
+
 import com.udacity.jdnd.course3.critter.pet.Pet;
 import com.udacity.jdnd.course3.critter.pet.PetRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.DayOfWeek;
 import java.util.List;
 import java.util.Set;
 
 @Service
+@Transactional
 public class UsersService {
 
     private final CustomerRepository customerRepository;
@@ -81,6 +82,7 @@ public class UsersService {
                                 employee.getSkills().contains(skill))
                 .toList();
     }
+
     public List<Employee> findEmployeesForService(EmployeeRequestDTO requestDTO) {
 
         return employeeRepository.findAll()
